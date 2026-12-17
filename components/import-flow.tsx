@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   AlertCircle,
   ArrowRight,
   Check,
   CheckCircle2,
   Loader2,
+  Tags,
 } from "lucide-react";
 import { BANKS, type BankId } from "@/lib/banks";
 import { MAX_FILE_SIZE, formatBytes, isAcceptedFile } from "@/lib/files";
@@ -106,8 +108,23 @@ export function ImportFlow() {
   }
 
   return (
-    <div className="w-full max-w-2xl rounded-[26px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(18,33,27,0.04),0_24px_60px_-28px_rgba(18,33,27,0.22)] sm:p-8">
+    <div className="w-[90%] rounded-[26px] border border-line bg-paper p-5 shadow-[0_1px_2px_rgba(18,33,27,0.04),0_24px_60px_-28px_rgba(18,33,27,0.22)] sm:p-8">
       <div className="space-y-6">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+              Importação
+            </p>
+          </div>
+          <Link
+            href="/categorias"
+            className="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-3 py-2 text-xs font-medium text-ink transition-colors hover:border-forest/25 hover:bg-cream"
+          >
+            <Tags className="size-3.5" />
+            Categorias
+          </Link>
+        </div>
+
         <section aria-labelledby="step-bank">
           <h1
             id="step-bank"
@@ -232,7 +249,7 @@ export function ImportFlow() {
 
           {status === "success" && result?.purchases && (
             <div className="animate-fade-up mt-5">
-              <PurchaseList purchases={result.purchases} />
+              <PurchaseList key={result.id} purchases={result.purchases} />
             </div>
           )}
         </section>

@@ -1,4 +1,5 @@
 import { extractText, getDocumentProxy } from "unpdf";
+import { categorize } from "./categories";
 import type { Purchase } from "./upload";
 
 const TRANSACTION_LINE =
@@ -36,12 +37,14 @@ export async function extractPurchases(
       const match = line.match(TRANSACTION_LINE);
       if (!match) continue;
 
+      const description = match[3].trim();
       purchases.push({
         date: match[1],
         card: match[2],
-        description: match[3].trim(),
+        description,
         amount: match[4].replace("−", "-"),
         raw: line,
+        category: categorize(description),
       });
     }
   }

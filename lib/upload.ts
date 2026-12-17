@@ -1,9 +1,12 @@
+import type { Category } from "./categories";
+
 export type Purchase = {
   date: string;
   card: string;
   description: string;
   amount: string;
   raw: string;
+  category: Category;
 };
 
 export type UploadResult = {
